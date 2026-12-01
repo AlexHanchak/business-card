@@ -1,38 +1,42 @@
+:root,
+[data-theme="light"] {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface-subtle: #f0f3f6;
+  --text: #18222f;
+  --text-muted: #556575;
+  --border: #d8e0e8;
+  --accent: #1f6feb;
+  --accent-hover: #1756be;
+  --accent-contrast: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg: #0e141b;
+  --surface: #151d27;
+  --surface-subtle: #1c2734;
+  --text: #e6edf3;
+  --text-muted: #93a1b0;
+  --border: #2a3646;
+  --accent: #4c8dff;
+  --accent-hover: #6aa1ff;
+  --accent-contrast: #0b1118;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.App > main {
+  flex: 1 0 auto;
 }

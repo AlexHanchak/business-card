@@ -1,12 +1,8 @@
 import { NavLink } from "react-router-dom";
+import styles from "./Header.module.css";
 
 export type Theme = "light" | "dark";
 export type Language = "en" | "de";
-
-interface NavItem {
-  label: string;
-  href: string;
-}
 
 const NAV_ITEMS: Record<Language, { label: string; to: string }[]> = {
   en: [
@@ -37,28 +33,45 @@ export const Header = ({
   const items = NAV_ITEMS[lang];
 
   return (
-    <header>
-      <nav aria-label={lang === "de" ? "Hauptnavigation" : "Primary navigation"}>
-        <ul>
-          {items.map((item) => (
-            <li key={item.to}>
-              <NavLink to={item.to}>{item.label}</NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
+    <header className={styles.header}>
+      <div className={styles.inner}>
+        <nav aria-label={lang === "de" ? "Hauptnavigation" : "Primary navigation"}>
+          <ul className={styles.navList}>
+            {items.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  end={item.to === "/"}
+                  className={({ isActive }) =>
+                    isActive
+                      ? `${styles.navLink} ${styles.navLinkActive}`
+                      : styles.navLink
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      <div>
-        <button
-          type="button"
-          onClick={() => onChangeLang(lang === "en" ? "de" : "en")}
-        >
-          {lang === "en" ? "DE" : "EN"}
-        </button>
+        <div className={styles.controls}>
+          <button
+            type="button"
+            className={styles.controlBtn}
+            onClick={() => onChangeLang(lang === "en" ? "de" : "en")}
+          >
+            {lang === "en" ? "DE" : "EN"}
+          </button>
 
-        <button type="button" onClick={onToggleTheme}>
-          {theme === "light" ? "Dark" : "Light"}
-        </button>
+          <button
+            type="button"
+            className={styles.controlBtn}
+            onClick={onToggleTheme}
+          >
+            {theme === "light" ? "Dark" : "Light"}
+          </button>
+        </div>
       </div>
     </header>
   );

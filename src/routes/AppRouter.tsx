@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Header, type Theme, type Language } from "../components/layout/Header/Header";
 import { Home } from "../pages/Home";
-// import { Resume } from "../pages/Resume";
+import { Resume } from "../pages/Resume";
 // import { Contacts } from "../pages/Contacts";
 // import { Footer } from "../components/layout/Footer/Footer";
 
@@ -30,7 +30,7 @@ export const AppRouter = ({
       <main>
         <Routes>
           <Route path="/" element={<Home lang={lang} />} />
-          {/* <Route path="/resume" element={<Resume lang={lang} />} /> */}
+          <Route path="/resume" element={<Resume lang={lang} />} />
           {/* <Route path="/contacts" element={<Contacts lang={lang} />} /> */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
