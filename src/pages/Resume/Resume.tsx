@@ -1,6 +1,6 @@
-import { useRef } from "react";
+import { useState, useRef } from "react";
 import type { Language } from "../../components/layout/Header/Header";
-import { RESUME_DATA } from "./resumeData";
+import { RESUME_DATA, type ResumeTrack } from "./resumeData";
 import styles from "./Resume.module.css";
 
 interface ResumeProps {
@@ -8,7 +8,9 @@ interface ResumeProps {
 }
 
 export const Resume = ({ lang }: ResumeProps) => {
+  const [track, setTrack] = useState<ResumeTrack>("ausbildung");
   const data = RESUME_DATA[lang];
+  const variant = data.variants[track];
   const sheetRef = useRef<HTMLElement | null>(null);
 
   const handlePrint = () => {
@@ -18,14 +20,46 @@ export const Resume = ({ lang }: ResumeProps) => {
   return (
     <div className={styles.resumePage}>
       <div className={`${styles.toolbar} ${styles.noPrint}`}>
-        <h1>{data.pageTitle}</h1>
+        <div className={styles.toolbarLeft}>
+          <h1>{data.pageTitle}</h1>
+
+          <div className={styles.trackSwitch} role="tablist" aria-label={data.pageTitle}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={track === "ausbildung"}
+              className={
+                track === "ausbildung"
+                  ? `${styles.trackBtn} ${styles.trackBtnActive}`
+                  : styles.trackBtn
+              }
+              onClick={() => setTrack("ausbildung")}
+            >
+              {data.variants.ausbildung.tabLabel}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={track === "work"}
+              className={
+                track === "work"
+                  ? `${styles.trackBtn} ${styles.trackBtnActive}`
+                  : styles.trackBtn
+              }
+              onClick={() => setTrack("work")}
+            >
+              {data.variants.work.tabLabel}
+            </button>
+          </div>
+        </div>
+
         <div className={styles.toolbarActions}>
           <a
-            href={data.pdfUrl}
-            download={data.pdfFileName}
+            href={variant.pdfUrl}
+            download={variant.pdfFileName}
             className={styles.downloadBtn}
           >
-            {data.downloadLabel}
+            {variant.downloadLabel}
           </a>
           <button
             type="button"
@@ -39,20 +73,30 @@ export const Resume = ({ lang }: ResumeProps) => {
 
       <article ref={sheetRef} className={styles.sheet}>
         <header className={styles.sheetHeader}>
-          <h2>{data.fullName}</h2>
-          <p className={styles.role}>{data.targetRole}</p>
-          <p className={styles.meta}>{data.metaLine}</p>
-          <p className={styles.links}>{data.linksLine}</p>
+          <div className={styles.photoWrap}>
+            <img
+              src={data.photoUrl}
+              alt={data.photoAlt}
+              className={styles.photo}
+            />
+          </div>
+
+          <div className={styles.headerInfo}>
+            <h2>{data.fullName}</h2>
+            <p className={styles.role}>{variant.targetRole}</p>
+            <p className={styles.meta}>{data.metaLine}</p>
+            <p className={styles.links}>{data.linksLine}</p>
+          </div>
         </header>
 
         <section className={styles.block}>
           <h3>{data.profileHeading}</h3>
-          <p>{data.profileText}</p>
+          <p>{variant.profileText}</p>
         </section>
 
         <section className={styles.block}>
           <h3>{data.experienceHeading}</h3>
-          {data.experience.map((item) => (
+          {variant.experience.map((item) => (
             <div key={`${item.period}-${item.role}`} className={styles.entry}>
               <div className={styles.entryTop}>
                 <strong>
@@ -71,7 +115,7 @@ export const Resume = ({ lang }: ResumeProps) => {
 
         <section className={styles.block}>
           <h3>{data.educationHeading}</h3>
-          {data.education.map((edu) => (
+          {variant.education.map((edu) => (
             <div key={`${edu.period}-${edu.title}`} className={styles.entry}>
               <div className={styles.entryTop}>
                 <strong>{edu.title}</strong>

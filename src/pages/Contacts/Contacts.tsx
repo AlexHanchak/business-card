@@ -9,7 +9,7 @@ interface ContactsProps {
 }
 
 // Вставь сюда ключ с web3forms.com для реальной отправки писем на почту
-const WEB3FORMS_ACCESS_KEY = "";
+const WEB3FORMS_ACCESS_KEY = process.env.REACT_APP_WEB3FORMS_KEY || "";
 
 export const Contacts = ({ lang }: ContactsProps) => {
   const data = CONTACTS_DATA[lang];
