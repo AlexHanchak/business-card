@@ -3,7 +3,8 @@ import { Header, type Theme, type Language } from "../components/layout/Header/H
 import { Home } from "../pages/Home";
 import { Resume } from "../pages/Resume";
 import { Contacts } from "../pages/Contacts";
-import { Blog } from "../pages/Blog/Blog";
+import { Blog } from "../pages/Blog";
+import { Projects } from "../pages/Projects";
 import { Footer } from "../components/layout/Footer/Footer";
 
 interface AppRouterProps {
@@ -35,6 +36,7 @@ export const AppRouter = ({
           <Route path="/contacts" element={<Contacts lang={lang} />} />
           <Route path="/blog" element={<Blog lang={lang} />} />
           <Route path="/blog/:slug" element={<Blog lang={lang} />} />
+          <Route path="/projects" element={<Projects lang={lang} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

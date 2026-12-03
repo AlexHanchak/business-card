@@ -8,12 +8,14 @@ const NAV_ITEMS: Record<Language, { label: string; to: string }[]> = {
   en: [
     { label: "Home", to: "/" },
     { label: "Resume", to: "/resume" },
+    { label: "Projects", to: "/projects" },
     { label: "Contacts", to: "/contacts" },
     { label: "Blog", to: "/blog" },
   ],
   de: [
     { label: "Start", to: "/" },
     { label: "Lebenslauf", to: "/resume" },
+    { label: "Projekte", to: "/projects" },
     { label: "Kontakt", to: "/contacts" },
     { label: "Blog", to: "/blog" },
   ],
