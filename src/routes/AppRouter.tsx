@@ -2,8 +2,9 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Header, type Theme, type Language } from "../components/layout/Header/Header";
 import { Home } from "../pages/Home";
 import { Resume } from "../pages/Resume";
-// import { Contacts } from "../pages/Contacts";
-// import { Footer } from "../components/layout/Footer/Footer";
+import { Contacts } from "../pages/Contacts";
+import { Blog } from "../pages/Blog/Blog";
+import { Footer } from "../components/layout/Footer/Footer";
 
 interface AppRouterProps {
   theme: Theme;
@@ -31,12 +32,14 @@ export const AppRouter = ({
         <Routes>
           <Route path="/" element={<Home lang={lang} />} />
           <Route path="/resume" element={<Resume lang={lang} />} />
-          {/* <Route path="/contacts" element={<Contacts lang={lang} />} /> */}
+          <Route path="/contacts" element={<Contacts lang={lang} />} />
+          <Route path="/blog" element={<Blog lang={lang} />} />
+          <Route path="/blog/:slug" element={<Blog lang={lang} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
-      {/* <Footer lang={lang} /> */}
+      <Footer lang={lang} />
     </BrowserRouter>
   );
 };

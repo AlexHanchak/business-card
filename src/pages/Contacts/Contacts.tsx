@@ -8,7 +8,6 @@ interface ContactsProps {
   lang: Language;
 }
 
-// Вставь сюда ключ с web3forms.com для реальной отправки писем на почту
 const WEB3FORMS_ACCESS_KEY = process.env.REACT_APP_WEB3FORMS_KEY || "";
 
 export const Contacts = ({ lang }: ContactsProps) => {
@@ -27,7 +26,6 @@ export const Contacts = ({ lang }: ContactsProps) => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback если браузер запретил доступ к буферу обмена
       setCopied(false);
     }
   };
@@ -40,7 +38,7 @@ export const Contacts = ({ lang }: ContactsProps) => {
       data.topics.find((t) => t.value === topic)?.label ?? topic;
 
     if (!WEB3FORMS_ACCESS_KEY) {
-      // Демо-режим до подключения ключа Web3Forms
+      // check demo
       setTimeout(() => {
         setStatus("success");
         setName("");

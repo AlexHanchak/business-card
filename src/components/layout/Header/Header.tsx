@@ -9,11 +9,13 @@ const NAV_ITEMS: Record<Language, { label: string; to: string }[]> = {
     { label: "Home", to: "/" },
     { label: "Resume", to: "/resume" },
     { label: "Contacts", to: "/contacts" },
+    { label: "Blog", to: "/blog" },
   ],
   de: [
     { label: "Start", to: "/" },
     { label: "Lebenslauf", to: "/resume" },
     { label: "Kontakt", to: "/contacts" },
+    { label: "Blog", to: "/blog" },
   ],
 };
 
