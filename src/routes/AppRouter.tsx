@@ -5,6 +5,8 @@ import { Resume } from "../pages/Resume";
 import { Contacts } from "../pages/Contacts";
 import { Blog } from "../pages/Blog";
 import { Projects } from "../pages/Projects";
+import { Datenschutz } from "../pages/Legal/Datenschutz";
+import { Impressum } from "../pages/Legal/Impressum";
 import { Footer } from "../components/layout/Footer/Footer";
 
 interface AppRouterProps {
@@ -37,6 +39,8 @@ export const AppRouter = ({
           <Route path="/blog" element={<Blog lang={lang} />} />
           <Route path="/blog/:slug" element={<Blog lang={lang} />} />
           <Route path="/projects" element={<Projects lang={lang} />} />
+          <Route path="/impressum" element={<Impressum lang={lang} />} />
+          <Route path="/datenschutz" element={<Datenschutz lang={lang} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

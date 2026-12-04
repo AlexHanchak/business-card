@@ -34,6 +34,10 @@ export interface ContactsContent {
   topics: { value: string; label: string }[];
   messageLabel: string;
   messagePlaceholder: string;
+  privacyPrefix: string;
+  privacyLinkText: string;
+  privacySuffix: string;
+  privacyErrorText: string;
   submitBtn: string;
   submittingBtn: string;
   successTitle: string;
@@ -42,6 +46,7 @@ export interface ContactsContent {
   errorText: string;
 }
 
+// Lokalisierte Kontaktdaten und Formularlabels für Deutsch und Englisch
 export const CONTACTS_DATA: Record<Language, ContactsContent> = {
   de: {
     pageTitle: "Kontakt",
@@ -89,13 +94,19 @@ export const CONTACTS_DATA: Record<Language, ContactsContent> = {
     senderEmailPlaceholder: "name@unternehmen.de",
     topicLabel: "Anliegen",
     topics: [
-        { value: "ausbildung", label: "Ausbildung 2027 (Fachinformatiker)" },
-        { value: "job", label: "Jobangebot / Praktikum / Einstieg" },
-        { value: "project", label: "Projekt / Zusammenarbeit" },
-        { value: "other", label: "Allgemeine Anfrage" },
+      { value: "ausbildung", label: "Ausbildung 2027 (Fachinformatiker)" },
+      { value: "job", label: "Jobangebot / Praktikum / Einstieg" },
+      { value: "project", label: "Projekt / Zusammenarbeit" },
+      { value: "other", label: "Allgemeine Anfrage" },
     ],
     messageLabel: "Nachricht",
     messagePlaceholder: "Ihre Nachricht an mich...",
+    privacyPrefix: "Ich habe die ",
+    privacyLinkText: "Datenschutzerklärung",
+    privacySuffix:
+      " zur Kenntnis genommen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.",
+    privacyErrorText:
+      "Bitte bestätigen Sie zunächst die Datenschutzerklärung.",
     submitBtn: "Nachricht absenden",
     submittingBtn: "Wird gesendet...",
     successTitle: "Vielen Dank für Ihre Nachricht!",
@@ -151,13 +162,19 @@ export const CONTACTS_DATA: Record<Language, ContactsContent> = {
     senderEmailPlaceholder: "name@company.com",
     topicLabel: "Topic",
     topics: [
-        { value: "ausbildung", label: "Ausbildung 2027 (Apprenticeship)" },
-        { value: "job", label: "Job Offer / Internship / Junior Role" },
-        { value: "project", label: "Project / Collaboration" },
-        { value: "other", label: "General Inquiry" },
+      { value: "ausbildung", label: "Ausbildung 2027 (Apprenticeship)" },
+      { value: "job", label: "Job Offer / Internship / Junior Role" },
+      { value: "project", label: "Project / Collaboration" },
+      { value: "other", label: "General Inquiry" },
     ],
     messageLabel: "Message",
     messagePlaceholder: "Write your message here...",
+    privacyPrefix: "I have read the ",
+    privacyLinkText: "Privacy Policy",
+    privacySuffix:
+      " and agree to the processing of my data to handle my inquiry.",
+    privacyErrorText:
+      "Please accept the Privacy Policy before submitting.",
     submitBtn: "Send Message",
     submittingBtn: "Sending...",
     successTitle: "Thank you for your message!",

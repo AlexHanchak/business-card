@@ -1,50 +1,56 @@
-# Getting Started with Create React App
+# Hanchak-Tech — Portfolio & Bewerbungs-Webseite
+Bilinguale Portfolio- und Bewerbungswebseite von Oleksandr Hanchak (Entwickelt mit React, TypeScript, React Router und CSS Modules, gehostet auf Netlify).
+Live-Demo: https://hanchak-tech.netlify.app/
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Überblick & Funktionen
+- Bilingualität (DE / EN): Umschaltung der Benutzeroberfläche und Inhalte zwischen Deutsch und Englisch sowie Wechsel zwischen hellem und dunklem Theme.
+- Seiten & Navigation: Startseite, Lebenslauf (Resume), Projekte (Projects), Blog (Blog) und Kontaktseite (Contacts) mit Kopierfunktion für die E-Mail-Adresse und Direktlinks.
+- Kontaktformular mit DSGVO-Einwilligung: Versand über Web3Forms inklusive Pflicht-Checkbox zur Datenschutzerklärung.
+- Rechtliches & SEO: Eigene Seiten für Impressum (§ 5 DDG) und Datenschutzerklärung (DSGVO), Open-Graph-Vorschaukarte (og-image.png in public/og-image.png) sowie SPA-Weiterleitung über public/_redirects.
 
-## Available Scripts
+## Tech-Stack
+- Frontend: React, TypeScript, React Router, CSS Modules
+- Formularzustellung: Web3Forms API
+- Hosting & Deployment: Netlify
 
-In the project directory, you can run:
+## Lokale Entwicklung & Build
+Installation und Start im Entwicklungsmodus:
+```bash
+npm install
+npm start
+```
+Die Anwendung läuft im Entwicklungsmodus unter http://localhost:3000.
+Produktions-Build erstellen:
 
-### `npm start`
+```bash
+npm run build
+```
+Erzeugt den Produktions-Build im Ordner build/ (inklusive public/_redirects und public/og-image.png für das Deployment auf Netlify).
+# Hanchak-Tech — Portfolio & Application Website
+Bilingual portfolio and application website for Oleksandr Hanchak (built with React, TypeScript, React Router, and CSS Modules, deployed on Netlify).
+Live Demo: https://hanchak-tech.netlify.app/
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
+## Overview & Features
+- Bilingual Support (DE / EN): Switch interface copy and content between German and English, paired with light and dark theme support.
+- Pages & Routing: Home, Resume, Projects, Blog, and Contacts with one-click email copy and direct profile links.
+- GDPR-Aware Contact Form: Form submission via Web3Forms with a required Privacy Policy consent checkbox.
+- Legal & Social Previews: Dedicated Impressum (§ 5 DDG) and Datenschutzerklärung (GDPR) pages, Open Graph preview card (og-image.png), and SPA fallback routing via public/_redirects.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-
-for start use
-     npm start
+## Tech Stack
+- Frontend: React, TypeScript, React Router, CSS Modules
+- Form Delivery: Web3Forms API
+- Hosting & Deployment: Netlify
+Hanchak-Tech — README (DE / EN)
+## Local Development & Build
+Install dependencies and start the development server:
+```bash
+npm install
+npm start
+```
+Runs the app in development mode at http://localhost:3000.
+Create a production bundle:
+```bash
+npm run build
+```
+Creates a production bundle in the build/ folder ready for Netlify deployment.

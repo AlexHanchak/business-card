@@ -1,33 +1,96 @@
+/* Einheitliche Design-Palette (Light + Dark) */
 :root,
 [data-theme="light"] {
+  /* Oberflächen und Hintergründe */
   --bg: #f6f8fa;
   --surface: #ffffff;
-  --surface-subtle: #f0f3f6;
-  --text: #18222f;
-  --text-muted: #556575;
-  --border: #d8e0e8;
-  --accent: #1f6feb;
-  --accent-hover: #1756be;
+  --surface-subtle: #f0f4f8;
+  --surface-hover: #e8eef5;
+
+  /* Textfarben */
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-disabled: #94a3b8;
+
+  /* Rahmen und Trennlinien */
+  --border: #dde4ec;
+  --border-subtle: #e9eef3;
+  --border-hover: #b8c6d6;
+  --border-active: #2563eb;
+
+  /* Akzentfarben, Links und Buttons */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-active: #1e40af;
+  --accent-soft: rgba(37, 99, 235, 0.08);
   --accent-contrast: #ffffff;
+
+  /* Status-Badge */
+  --badge-bg: #eaf7ee;
+  --badge-border: rgba(22, 163, 74, 0.25);
+  --badge-text: #15803d;
+  --badge-dot: #16a34a;
+
+  /* Elementzustände (aktiv / passiv / Schatten) */
+  --active-bg: rgba(37, 99, 235, 0.08);
+  --active-text: #2563eb;
+  --passive-bg: transparent;
+  --passive-text: #475569;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
 [data-theme="dark"] {
-  --bg: #0e141b;
-  --surface: #151d27;
-  --surface-subtle: #1c2734;
-  --text: #e6edf3;
-  --text-muted: #93a1b0;
-  --border: #2a3646;
-  --accent: #4c8dff;
-  --accent-hover: #6aa1ff;
-  --accent-contrast: #0b1118;
+  /* Oberflächen und Hintergründe */
+  --bg: #080d16;
+  --surface: #111827;
+  --surface-subtle: #182234;
+  --surface-hover: #1f2b40;
+
+  /* Textfarben */
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-disabled: #64748b;
+
+  /* Rahmen und Trennlinien */
+  --border: #1e293b;
+  --border-subtle: #172030;
+  --border-hover: #334155;
+  --border-active: #3b82f6;
+
+  /* Akzentfarben, Links und Buttons */
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
+  --accent-active: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-contrast: #ffffff;
+
+  /* Status-Badge */
+  --badge-bg: #10261e;
+  --badge-border: rgba(74, 222, 128, 0.24);
+  --badge-text: #4ade80;
+  --badge-dot: #22c55e;
+
+  /* Elementzustände (aktiv / passiv / Schatten) */
+  --active-bg: rgba(59, 130, 246, 0.14);
+  --active-text: #60a5fa;
+  --passive-bg: transparent;
+  --passive-text: #cbd5e1;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.28);
 }
 
+html,
 body {
+  margin: 0;
   background-color: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -35,6 +98,8 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 .App > main {

@@ -1,10 +1,11 @@
-/* src/pages/Resume/Resume.module.css check */
+/* Lebenslauf-Seite: Layout und Container */
 .resumePage {
   max-width: 920px;
   margin: 0 auto;
   padding: 32px 20px 64px;
 }
 
+/* Obere Werkzeugleiste */
 .toolbar {
   display: flex;
   align-items: center;
@@ -20,12 +21,20 @@
   color: var(--text);
 }
 
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
 .toolbarActions {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
 
+/* Download- und Druck-Buttons */
 .downloadBtn,
 .printBtn {
   display: inline-flex;
@@ -39,7 +48,8 @@
   cursor: pointer;
   transition:
     background-color 0.15s ease,
-    border-color 0.15s ease;
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .downloadBtn {
@@ -60,35 +70,11 @@
 }
 
 .printBtn:hover {
-  background-color: var(--surface-subtle);
+  background-color: var(--surface-hover);
+  border-color: var(--border-hover);
 }
 
-.sheet {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 32px;
-}
-
-.sheetHeader {
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 18px;
-  margin-bottom: 22px;
-}
-
-.sheetHeader h2 {
-  margin: 0 0 6px;
-  font-size: 1.75rem;
-  color: var(--text);
-}
-
-.toolbarLeft {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
+/* Profil-Umschalter */
 .trackSwitch {
   display: inline-flex;
   padding: 3px;
@@ -101,7 +87,7 @@
 .trackBtn {
   padding: 6px 12px;
   border-radius: 7px;
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
   font: inherit;
@@ -110,6 +96,7 @@
   cursor: pointer;
   transition:
     background-color 0.15s ease,
+    border-color 0.15s ease,
     color 0.15s ease;
 }
 
@@ -119,11 +106,21 @@
 
 .trackBtnActive {
   background-color: var(--surface);
-  color: var(--accent);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  border-color: var(--border);
+  color: var(--active-text);
+  box-shadow: var(--shadow-card);
 }
 
-/* Шапка резюме с фото */
+/* Lebenslauf-Blatt */
+.sheet {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Kopfbereich des Lebenslaufs mit Foto */
 .sheetHeader {
   display: flex;
   align-items: flex-start;
@@ -143,6 +140,7 @@
   object-fit: cover;
   border-radius: 8px;
   border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
   display: block;
 }
 
@@ -157,23 +155,10 @@
   color: var(--text);
 }
 
-@media (max-width: 560px) {
-  .sheetHeader {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .photo {
-    width: 96px;
-    height: 122px;
-  }
-}
-
 .role {
   margin: 0 0 8px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--active-text);
 }
 
 .meta,
@@ -183,6 +168,17 @@
   color: var(--text-muted);
 }
 
+.links a {
+  color: var(--active-text);
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Inhaltsblöcke im Lebenslauf */
 .block {
   margin-bottom: 22px;
 }
@@ -203,9 +199,10 @@
 
 .block p {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
+/* Einzelne Einträge (Erfahrung, Ausbildung) */
 .entry {
   margin-bottom: 14px;
 }
@@ -232,7 +229,7 @@
 .entry ul {
   margin: 6px 0 0 18px;
   padding: 0;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .entry li {
@@ -245,6 +242,7 @@
   font-size: 0.9rem;
 }
 
+/* Definitionsliste für Kenntnisse und Sprachen */
 .gridList {
   margin: 0;
   display: flex;
@@ -266,9 +264,10 @@
 
 .gridRow dd {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
+/* Responsive Anpassungen */
 @media (max-width: 640px) {
   .sheet {
     padding: 20px 18px;
@@ -281,6 +280,20 @@
   }
 }
 
+@media (max-width: 560px) {
+  .sheetHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .photo {
+    width: 96px;
+    height: 122px;
+  }
+}
+
+/* Druckansicht (immer weißes Papier) */
 @media print {
   :global(header),
   :global(footer),
@@ -305,17 +318,24 @@
     color: #18222f !important;
     border: none !important;
     border-radius: 0 !important;
+    box-shadow: none !important;
     padding: 0 !important;
   }
 
   .sheetHeader h2,
+  .headerInfo h2,
   .block h3,
   .entryTop,
   .gridRow dt {
     color: #18222f !important;
   }
 
-  .role {
+  .photo {
+    border-color: #bdc3c7 !important;
+  }
+
+  .role,
+  .links a {
     color: #1f6feb !important;
   }
 
@@ -328,11 +348,3 @@
     color: #3a4a5a !important;
   }
 }
-
-.headerInfo h2 {
-    color: #18222f !important;
-  }
-
-  .photo {
-    border-color: #bdc3c7 !important;
-  }

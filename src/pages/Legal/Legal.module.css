@@ -1,0 +1,101 @@
+/* Rechtliche Seiten (Impressum & Datenschutz): Layout und Container */
+.legalPage {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 8px 0 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Kennzeichnung des rechtlichen Bereichs */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--active-text);
+  background-color: var(--active-bg);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin: 0 0 12px;
+}
+
+.header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 4vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+/* Einzelne Abschnitte der rechtlichen Texte */
+.section {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section p {
+  margin: 0 0 10px;
+  max-width: 68ch;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.section p:last-child {
+  margin-bottom: 0;
+}
+
+.link {
+  color: var(--active-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Untere Navigation zwischen rechtlichen Seiten und Startseite */
+.bottomNav {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 600px) {
+  .legalPage {
+    padding: 20px 16px 48px;
+  }
+
+  .section {
+    padding: 20px 0;
+  }
+}

@@ -10,6 +10,7 @@ interface ContactsProps {
 
 const WEB3FORMS_ACCESS_KEY = process.env.REACT_APP_WEB3FORMS_KEY || "";
 
+// Kontaktseite mit Direktkanälen und DSGVO-konformem Kontaktformular
 export const Contacts = ({ lang }: ContactsProps) => {
   const data = CONTACTS_DATA[lang];
 
@@ -18,6 +19,8 @@ export const Contacts = ({ lang }: ContactsProps) => {
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState(data.topics[0].value);
   const [message, setMessage] = useState("");
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const handleCopyEmail = async () => {
@@ -30,20 +33,33 @@ export const Contacts = ({ lang }: ContactsProps) => {
     }
   };
 
+  const resetFormFields = () => {
+    setName("");
+    setEmail("");
+    setMessage("");
+    setAcceptedPrivacy(false);
+    setFormError(null);
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setFormError(null);
+
+    if (!acceptedPrivacy) {
+      setFormError(data.privacyErrorText);
+      return;
+    }
+
     setStatus("submitting");
 
     const selectedTopicLabel =
       data.topics.find((t) => t.value === topic)?.label ?? topic;
 
     if (!WEB3FORMS_ACCESS_KEY) {
-      // check demo
+      // Demo-Modus ohne API-Schlüssel
       setTimeout(() => {
         setStatus("success");
-        setName("");
-        setEmail("");
-        setMessage("");
+        resetFormFields();
       }, 400);
       return;
     }
@@ -62,15 +78,14 @@ export const Contacts = ({ lang }: ContactsProps) => {
           email,
           topic: selectedTopicLabel,
           message,
+          privacy_accepted: true,
         }),
       });
 
       const result = await response.json();
       if (result.success) {
         setStatus("success");
-        setName("");
-        setEmail("");
-        setMessage("");
+        resetFormFields();
       } else {
         setStatus("error");
       }
@@ -88,7 +103,7 @@ export const Contacts = ({ lang }: ContactsProps) => {
       </header>
 
       <div className={styles.grid}>
-        {/* Левая колонка: прямые контакты и мессенджеры */}
+        {/* Linke Spalte: Direkte Kontaktwege und Profile */}
         <aside className={styles.infoCard}>
           <h2>{data.directHeading}</h2>
 
@@ -147,7 +162,7 @@ export const Contacts = ({ lang }: ContactsProps) => {
           </div>
         </aside>
 
-        {/* Правая колонка: форма обратной связи */}
+        {/* Rechte Spalte: Kontaktformular */}
         <section className={styles.formCard} aria-labelledby="contact-form-heading">
           <h2 id="contact-form-heading">{data.formHeading}</h2>
           <p className={styles.formDesc}>{data.formDescription}</p>
@@ -216,6 +231,38 @@ export const Contacts = ({ lang }: ContactsProps) => {
                   placeholder={data.messagePlaceholder}
                 />
               </div>
+
+              <div className={styles.checkboxField}>
+                <label className={styles.checkboxLabel}>
+                  <input
+                    type="checkbox"
+                    required
+                    checked={acceptedPrivacy}
+                    onChange={(e) => {
+                      setAcceptedPrivacy(e.target.checked);
+                      if (formError) setFormError(null);
+                    }}
+                  />
+                  <span>
+                    {data.privacyPrefix}
+                    <Link
+                      to="/datenschutz"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.inlineLink}
+                    >
+                      {data.privacyLinkText}
+                    </Link>
+                    {data.privacySuffix}
+                  </span>
+                </label>
+              </div>
+
+              {formError && (
+                <p className={styles.errorMsg} role="alert">
+                  {formError}
+                </p>
+              )}
 
               {status === "error" && (
                 <p className={styles.errorMsg} role="alert">

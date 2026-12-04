@@ -1,3 +1,4 @@
+/* Blog-Bereich: Layout und Container */
 .blog {
   max-width: 820px;
   margin: 0 auto;
@@ -8,16 +9,18 @@
 
 .hero {
   padding: 8px 0 28px;
-  border-bottom: 1px solid var(--border, #e2e8f0);
+  border-bottom: 1px solid var(--border);
 }
 
+/* Kategorie-Badge im Blog-Kopf */
 .badge {
   display: inline-flex;
   align-items: center;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--accent, #2563eb);
-  background-color: var(--surface-subtle, #f1f5f9);
+  color: var(--active-text);
+  background-color: var(--active-bg);
+  border: 1px solid var(--border);
   padding: 5px 11px;
   border-radius: 999px;
   margin: 0 0 12px;
@@ -29,18 +32,18 @@
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  color: var(--text, #0f172a);
+  color: var(--text);
 }
 
 .subtitle {
   margin: 0;
   max-width: 60ch;
-  color: var(--text-muted, #475569);
+  color: var(--text-secondary);
   font-size: 0.96rem;
   line-height: 1.55;
 }
 
-/* Фильтр по темам */
+/* Themenfilter-Leiste */
 .filterBar {
   display: flex;
   flex-wrap: wrap;
@@ -51,9 +54,9 @@
 .filterBtn {
   padding: 5px 11px;
   border-radius: 8px;
-  border: 1px solid var(--border, #e2e8f0);
-  background-color: var(--surface, #ffffff);
-  color: var(--text-muted, #475569);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-secondary);
   font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
@@ -61,29 +64,53 @@
 }
 
 .filterBtn:hover {
-  color: var(--text, #0f172a);
-  background-color: var(--surface-subtle, #f1f5f9);
+  color: var(--text);
+  background-color: var(--surface-hover);
+  border-color: var(--border-hover);
 }
 
 .filterBtnActive {
-  color: var(--accent-contrast, #ffffff);
-  background-color: var(--accent, #2563eb);
-  border-color: var(--accent, #2563eb);
+  color: var(--accent-contrast);
+  background-color: var(--accent);
+  border-color: var(--accent);
   font-weight: 600;
 }
 
-/* Список статей */
+.filterBtnActive:hover {
+  color: var(--accent-contrast);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* Artikelliste */
 .postList {
   display: flex;
   flex-direction: column;
 }
 
 .postItem {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--border, #e2e8f0);
+  padding: 24px 16px;
+  margin: 0 -16px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.postItem:hover {
+  background-color: var(--surface-subtle);
+}
+
+.postItem:hover .postTitleLink {
+  color: var(--active-text);
+}
+
+.postItem:hover .readMore {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
 .postMeta,
@@ -92,7 +119,7 @@
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
 }
 
 .date {
@@ -109,17 +136,18 @@
 }
 
 .postTitleLink {
-  color: var(--text, #0f172a);
+  color: var(--text);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .postTitleLink:hover {
-  color: var(--accent, #2563eb);
+  color: var(--active-text);
 }
 
 .postExcerpt {
   margin: 0;
-  color: var(--text-muted, #475569);
+  color: var(--text-secondary);
   font-size: 0.92rem;
   line-height: 1.55;
   max-width: 66ch;
@@ -146,16 +174,16 @@
 .tag {
   font-size: 0.76rem;
   font-weight: 500;
-  color: var(--text-muted, #475569);
-  background-color: var(--surface, #ffffff);
-  border: 1px solid var(--border, #e2e8f0);
+  color: var(--text-secondary);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   padding: 2px 8px;
   border-radius: 6px;
 }
 
 .readMore,
 .backLink {
-  color: var(--accent, #2563eb);
+  color: var(--active-text);
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 600;
@@ -163,17 +191,18 @@
 
 .readMore:hover,
 .backLink:hover {
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
-/* Режим чтения отдельной статьи */
+/* Leseansicht für einzelne Artikel */
 .topBar {
   margin-bottom: 18px;
 }
 
 .article {
   padding-bottom: 24px;
-  border-bottom: 1px solid var(--border, #e2e8f0);
+  border-bottom: 1px solid var(--border);
 }
 
 .articleHeader {
@@ -189,7 +218,7 @@
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--text, #0f172a);
+  color: var(--text);
 }
 
 .articleBody {
@@ -201,16 +230,17 @@
 
 .articleBody p {
   margin: 0;
-  color: var(--text, #0f172a);
+  color: var(--text-secondary);
   font-size: 0.98rem;
   line-height: 1.68;
 }
 
 .articleCard {
-  background-color: var(--surface, #ffffff);
-  border: 1px solid var(--border, #e2e8f0);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -225,17 +255,23 @@
   align-items: center;
   padding: 9px 15px;
   border-radius: 8px;
-  background-color: var(--accent, #2563eb);
-  color: var(--accent-contrast, #ffffff);
+  background-color: var(--accent);
+  color: var(--accent-contrast);
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.primaryBtn:hover {
+  background-color: var(--accent-hover);
 }
 
 .bottomNav {
   margin-top: 24px;
 }
 
+/* Responsive Anpassungen */
 @media (max-width: 600px) {
   .blog {
     padding: 20px 16px 48px;

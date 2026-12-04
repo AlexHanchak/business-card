@@ -6,13 +6,20 @@ interface FooterProps {
   lang: Language;
 }
 
+interface FooterLinkItem {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
 interface FooterContent {
   location: string;
   email: string;
-  links: { label: string; href: string; external?: boolean }[];
+  links: FooterLinkItem[];
   rights: string;
 }
 
+// Inhalte der Fußzeile für Deutsch und Englisch
 const FOOTER_CONTENT: Record<Language, FooterContent> = {
   de: {
     location: "74206 Bad Wimpfen",
@@ -25,6 +32,8 @@ const FOOTER_CONTENT: Record<Language, FooterContent> = {
         external: true,
       },
       { label: "Kontakt", href: "/contacts" },
+      { label: "Impressum", href: "/impressum" },
+      { label: "Datenschutz", href: "/datenschutz" },
     ],
     rights: "Oleksandr Hanchak",
   },
@@ -39,6 +48,8 @@ const FOOTER_CONTENT: Record<Language, FooterContent> = {
         external: true,
       },
       { label: "Contacts", href: "/contacts" },
+      { label: "Impressum", href: "/impressum" },
+      { label: "Privacy Policy", href: "/datenschutz" },
     ],
     rights: "Oleksandr Hanchak",
   },

@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useMemo, useState, type MouseEvent } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import type { Language } from "../../components/layout/Header/Header";
-import { BLOG_POSTS} from "./blogPosts";
+import { BLOG_POSTS } from "./blogPosts";
 import styles from "./Blog.module.css";
 
 interface BlogProps {
@@ -37,6 +37,7 @@ const UI_TEXT = {
 
 export const Blog = ({ lang }: BlogProps) => {
   const { slug } = useParams<{ slug?: string }>();
+  const navigate = useNavigate();
   const [selectedTag, setSelectedTag] = useState<string>("ALL");
   const ui = UI_TEXT[lang];
 
@@ -50,6 +51,28 @@ export const Blog = ({ lang }: BlogProps) => {
     if (selectedTag === "ALL") return BLOG_POSTS;
     return BLOG_POSTS.filter((post) => post.tags.includes(selectedTag));
   }, [selectedTag]);
+
+  const handleCardClick = (event: MouseEvent<HTMLElement>, postSlug: string) => {
+    // Игнорируем клики по ссылкам, кнопкам и тегам, чтобы не дублировать навигацию
+    const target = event.target as HTMLElement | null;
+    if (target?.closest("a, button, .tag")) {
+      return;
+    }
+
+    // Не открываем статью, если пользователь выделил текст мышкой
+    const selection = window.getSelection();
+    if (selection && selection.toString().trim().length > 0) {
+      return;
+    }
+
+    // Поддержка открытия в новой вкладке при зажатом Ctrl / Cmd / Shift
+    if (event.metaKey || event.ctrlKey || event.shiftKey) {
+      window.open(`/blog/${postSlug}`, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    navigate(`/blog/${postSlug}`);
+  };
 
   if (slug) {
     const post = BLOG_POSTS.find((item) => item.slug === slug);
@@ -145,7 +168,11 @@ export const Blog = ({ lang }: BlogProps) => {
         {filteredPosts.map((post) => {
           const localized = post[lang];
           return (
-            <article key={post.slug} className={styles.postItem}>
+            <article
+              key={post.slug}
+              className={styles.postItem}
+              onClick={(e) => handleCardClick(e, post.slug)}
+            >
               <div className={styles.postMeta}>
                 <span className={styles.date}>{post.date}</span>
                 <span>·</span>
